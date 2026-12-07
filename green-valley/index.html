@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Valley — котеджне селище за 35 км від Києва</title>
+<meta name="description" content="9 готових котеджів від 85 м² у закритому селищі серед лісу за 35 км від Києва. Укриття, Telegram-бот оповіщення, розстрочка до 12 місяців.">
+<meta name="theme-color" content="#121B16">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Green Valley — котеджне селище за 35 км від Києва">
+<meta property="og:description" content="9 готових котеджів від 85 м² серед лісу. Укриття, Telegram-бот оповіщення, розстрочка до 12 місяців.">
+<meta property="og:image" content="images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="fonts/montserrat.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="images/hero.jpg" as="image">
+<style>
+/* ============ Шрифт Montserrat (повна підтримка української), локально ============ */
+@font-face{font-family:'Montserrat';src:url('fonts/montserrat.woff') format('woff');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Montserrat';src:url('fonts/montserrat-italic.woff') format('woff');font-weight:100 900;font-style:italic;font-display:swap}
+
+/* ============ Токени: 60 білий / 30 глибокий зелений / 10 шавлія ============ */
+:root{
+  --bg:#FFFFFF;           /* 60% */
+  --deep:#1E3528;         /* 30% — кнопки, темна секція */
+  --night:#121B16;        /* продовження фото hero */
+  --sage:#B9D3A9;         /* 10% — акценти, плашки */
+  --accent:#4F8A69;
+  --tint:rgba(79,138,105,.07);   /* напівпрозорі блоки */
+  --ink:#151B17;
+  --muted:#69736C;
+  --line:#E3E7E2;
+  --glow:#8FE0A8;
+
+  --side:50px;            /* відступи полотна по краях */
+  --gap:24px;
+  --r:12px;
+  --head:76px;
+  --ease:cubic-bezier(.7,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button,input,select{font:inherit;color:inherit}
+em{font-style:italic;color:var(--accent);font-weight:inherit}
+.on-dark em{color:var(--sage)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ============ Сітка: 8 колонок, 50 px по краях ============ */
+.wrap{padding-inline:var(--side)}
+.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));column-gap:var(--gap)}
+.c-1-3{grid-column:1/4}.c-1-4{grid-column:1/5}.c-1-5{grid-column:1/6}.c-1-8{grid-column:1/-1}
+.c-4-8{grid-column:4/9}.c-5-8{grid-column:5/9}.c-6-8{grid-column:6/9}
+.span-2{grid-column:span 2}.span-3{grid-column:span 3}.span-5{grid-column:span 5}
+
+section{padding-block:80px}
+h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.08}
+h2{font-size:clamp(32px,3.8vw,54px)}
+.sub{font-size:16px;color:var(--muted);margin-top:14px}
+.lead{font-size:16px;color:var(--muted);max-width:480px}
+.center{text-align:center}
+.center .sub{max-width:560px;margin-inline:auto}
+.head{margin-bottom:40px}
+.tinted{background:linear-gradient(to bottom,rgba(79,138,105,0) 0,var(--tint) 64px,var(--tint) calc(100% - 64px),rgba(79,138,105,0) 100%)}
+
+/* ============ Кнопки та плашки ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:10px;border:1px solid transparent;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
+.btn svg{width:16px;height:16px}
+.btn-primary{background:var(--deep);color:#fff}
+.btn-primary:hover{background:var(--accent)}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{background:var(--sage)}
+.btn-line{border-color:rgba(255,255,255,.6);color:#fff;background:rgba(255,255,255,.04)}
+.btn-line:hover{background:rgba(255,255,255,.16)}
+.btn-sm{height:42px;padding:0 18px;font-size:13px}
+.tagpill{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:500}
+.live{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px;border-radius:999px;background:var(--deep);color:#fff;font-size:13px;font-weight:500;animation:glow 2.4s ease-in-out infinite}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--glow);animation:dot 1.6s infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(143,224,168,.55),0 10px 30px -8px rgba(79,138,105,.6)}50%{box-shadow:0 0 0 10px rgba(143,224,168,0),0 10px 44px -4px rgba(79,138,105,.85)}}
+@keyframes dot{0%{box-shadow:0 0 0 0 rgba(143,224,168,.8)}70%{box-shadow:0 0 0 9px rgba(143,224,168,0)}100%{box-shadow:0 0 0 0 rgba(143,224,168,0)}}
+@keyframes ring{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+
+/* ============ Хедер: прозорий над hero, білий при прокручуванні ============ */
+.header{position:fixed;top:0;left:0;right:0;z-index:50;color:#fff;transition:background .35s,color .35s,box-shadow .35s}
+.header.solid{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.header-in{height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.03em}
+.logo svg{width:28px;height:28px;flex:none}
+.nav{display:flex;align-items:center;gap:32px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.nav a{opacity:.85;transition:opacity .25s}
+.nav a:hover{opacity:1}
+.header-cta{display:flex;align-items:center;gap:10px}
+.nav-cta{display:none}
+.header .btn{background:#fff;color:var(--ink)}
+.header.solid .btn{background:var(--deep);color:#fff}
+.burger{display:none;width:42px;height:42px;border-radius:10px;border:1px solid currentColor;background:transparent;cursor:pointer;place-items:center}
+.burger span,.burger span::before{display:block;width:16px;height:1.5px;background:currentColor;position:relative;content:""}
+.burger span::before{position:absolute;top:-5px;left:0}
+
+/* ============ HERO (стиль Vista) ============ */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;padding:calc(var(--head) + 40px) 0 48px;isolation:isolate;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 45%;animation:zoom 14s ease-out forwards}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(12,18,14,.78) 0%,rgba(12,18,14,.45) 45%,rgba(12,18,14,.1) 75%),
+  linear-gradient(to bottom,rgba(12,18,14,.45) 0%,rgba(12,18,14,0) 25%,rgba(12,18,14,0) 55%,var(--night) 100%)}
+.hero h1{font-size:clamp(40px,5.6vw,84px);min-height:2.16em;max-width:12em}
+.caret{display:inline-block;width:3px;height:.9em;margin-left:6px;background:var(--sage);vertical-align:-.08em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero.typed .caret{animation:blink 1s steps(1) 3 forwards}
+.after{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.hero.typed .after{opacity:1;transform:none}
+.hero.typed .after.d2{transition-delay:.15s}
+.hero.typed .after.d3{transition-delay:.3s}
+.points{display:grid;grid-template-columns:repeat(2,max-content);gap:12px 32px;margin-block:28px 32px}
+.points li{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500}
+.points svg{width:20px;height:20px;padding:3px;border-radius:50%;background:var(--sage);color:var(--deep);flex:none}
+.h-btns{display:flex;flex-wrap:wrap;gap:12px}
+.h-bottom{margin-top:72px;align-items:end;row-gap:32px}
+.h-bottom p{font-size:16px;color:rgba(255,255,255,.82);max-width:460px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.stats li{text-align:center}
+.stats b{display:block;font-size:clamp(36px,3.8vw,54px);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.stats span{display:block;margin-top:8px;font-size:14px;color:rgba(255,255,255,.8)}
+
+/* ============ Друга секція: продовження hero (стиль Vista) ============ */
+.calm{background:linear-gradient(to bottom,var(--night) 0,var(--night) calc(100% - 420px),#2E3A33 calc(100% - 300px),#8A938D calc(100% - 150px),#E9ECE9 calc(100% - 50px),var(--bg) 100%);color:#fff;padding-top:48px;padding-bottom:360px}
+.calm .grid{align-items:center;row-gap:48px}
+.calm h2{font-size:clamp(34px,4.4vw,64px)}
+.calm .lead{color:rgba(255,255,255,.75);margin-top:20px}
+.calm-photo{border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;max-height:620px;justify-self:stretch}
+.calm-photo img{width:100%;height:100%;object-fit:cover}
+.values{margin-top:36px;display:grid;gap:12px}
+.vitem{display:flex;align-items:center;gap:18px;padding:16px 18px;border-radius:var(--r);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.v-ico{position:relative;flex:none;width:48px;height:48px;border-radius:10px;background:var(--sage);color:var(--deep);display:grid;place-items:center}
+.v-ico svg{width:24px;height:24px;position:relative;z-index:1}
+.v-ico::before,.v-ico::after{content:"";position:absolute;inset:0;border-radius:10px;border:1.5px solid var(--sage);opacity:0;animation:ring 2.6s ease-out infinite}
+.v-ico::after{animation-delay:1.3s}
+.vitem h3{font-size:18px;margin-bottom:2px}
+.vitem p{font-size:15px;color:rgba(255,255,255,.72)}
+
+/* ============ Котеджі (анімація карток без змін) ============ */
+.chipline{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.panel{--pp:28px;position:relative;overflow:hidden;isolation:isolate;min-height:640px;padding:var(--pp);border-radius:var(--r);background:var(--tint);display:flex;flex-direction:column;justify-content:space-between;transition:color .5s}
+.photo{position:absolute;inset:0;z-index:-1;overflow:hidden;transform:translateY(-101%);transition:transform .8s var(--ease)}
+.photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.3s var(--ease)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(18,27,22,.92) 0%,rgba(18,27,22,.35) 48%,rgba(18,27,22,.15) 100%)}
+.panel:hover,.panel:focus-within{color:#fff}
+.panel:hover .photo,.panel:focus-within .photo{transform:translateY(0)}
+.panel:hover .photo img,.panel:focus-within .photo img{transform:scale(1)}
+.p-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:500}
+.tag{padding:6px 14px;border:1px solid currentColor;border-radius:999px;opacity:.85}
+.panel h3{font-size:clamp(42px,4.4vw,64px);line-height:1;margin-bottom:18px}
+.specs{font-size:15px;margin-bottom:10px}
+.panel ul{display:grid;gap:6px;font-size:14px;opacity:.8;margin-bottom:28px}
+.panel ul li::before{content:"—";margin-right:10px;color:var(--accent);transition:color .5s}
+.panel:hover ul li::before{color:var(--sage)}
+.p-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;border-top:1px solid rgba(30,53,40,.15);transition:border-color .5s}
+.panel:hover .p-foot{border-color:rgba(255,255,255,.3)}
+.price{font-size:20px;font-weight:500;white-space:nowrap}
+.more{border:0;background:none;cursor:pointer;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;padding:8px 0}
+.more .mi{position:relative;width:32px;height:32px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;animation:glow 2.4s ease-in-out infinite}
+.more .mi svg{width:15px;height:15px}
+.more .mi::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--accent);animation:ring 2s ease-out infinite}
+.panel:hover .more .mi{background:#fff;color:var(--deep)}
+
+/* ============ Поп-ап котеджу ============ */
+.modal{border:0;padding:0;margin:auto;max-width:min(940px,calc(100vw - 32px));width:100%;max-height:calc(100vh - 32px);border-radius:16px;background:#fff;color:var(--ink);overflow:hidden}
+.modal::backdrop{background:rgba(18,27,22,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal[open]{animation:pop .45s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.m-in{display:grid;grid-template-columns:5fr 6fr;max-height:calc(100vh - 32px)}
+.m-img{position:relative;min-height:100%}
+.m-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.m-body{padding:40px;overflow:auto}
+.m-close{position:absolute;top:16px;right:16px;z-index:2;width:40px;height:40px;border-radius:10px;border:0;background:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+.m-close svg{width:16px;height:16px}
+.m-num{font-size:13px;color:var(--muted)}
+.m-body h3{font-size:48px;margin-block:8px 12px}
+.m-desc{font-size:15px;color:var(--muted);margin-bottom:24px}
+.m-specs{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-bottom:24px}
+.m-specs div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.m-specs dt{color:var(--muted)}
+.m-specs dd{font-weight:500;text-align:right}
+.m-feat{display:grid;gap:8px;margin-bottom:28px;font-size:14px}
+.m-feat li{display:grid;grid-template-columns:20px 1fr;gap:10px}
+.m-feat li::before{content:"";width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--accent)}
+.m-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line)}
+.m-foot .price{font-size:24px}
+.m-foot small{display:block;font-size:12px;color:var(--muted)}
+
+/* ============ Поп-ап заявки ============ */
+.modal.lead{max-width:min(520px,calc(100vw - 32px))}
+.lead-in{padding:44px 40px 40px;overflow:auto;max-height:calc(100vh - 32px)}
+.lead-in h3{font-size:30px;padding-right:40px}
+.lead-sub{font-size:15px;color:var(--muted);margin-top:10px}
+.lead-in .form{margin-top:24px}
+.lead-in .btn{width:100%}
+.lead-in .live{justify-self:center;margin-top:6px}
+select.field{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2369736C' stroke-width='2'><path d='m6 9 6 6 6-6'/></svg>") no-repeat right 16px center/16px;padding-right:44px;color:var(--ink);cursor:pointer}
+
+/* ============ Інфраструктура + безпека + підвал (напівпрозорий блок) ============ */
+.infra{row-gap:0;border-top:1px solid rgba(30,53,40,.15)}
+.infra li{grid-column:span 2;display:flex;align-items:center;gap:12px;padding:22px 0;border-bottom:1px solid rgba(30,53,40,.15);font-size:17px;font-weight:500}
+.infra li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent);flex:none}
+.split{margin-top:80px;align-items:center;row-gap:40px}
+.split .lead{margin-top:18px}
+.bot{background:#fff;border-radius:16px;padding:22px;display:grid;gap:12px;box-shadow:0 24px 60px -24px rgba(30,53,40,.3)}
+.bot-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--deep);display:grid;place-items:center;flex:none}
+.avatar svg{width:18px;height:18px;color:#fff}
+.bot-head small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.msg{max-width:88%;padding:12px 16px;border-radius:14px 14px 14px 4px;background:var(--tint);font-size:14px;line-height:1.45}
+.msg.alert{background:var(--accent);color:#fff}
+.msg time{display:block;margin-top:4px;font-size:11px;opacity:.65}
+.s-cards{margin-top:40px;row-gap:var(--gap)}
+.s-card{grid-column:span 2;padding:24px;border-radius:var(--r);background:rgba(255,255,255,.75);border:1px solid rgba(30,53,40,.08)}
+.ok{width:32px;height:32px;border-radius:8px;background:var(--deep);color:var(--sage);display:grid;place-items:center;margin-bottom:28px}
+.ok svg{width:16px;height:16px}
+.s-card h3{font-size:18px;margin-bottom:8px}
+.s-card p{font-size:14px;color:var(--muted);line-height:1.55}
+.b-row{margin-top:80px;align-items:center;row-gap:40px}
+.bimg{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.bimg img{width:100%;height:100%;object-fit:cover}
+.b-text p{font-size:15px;color:var(--muted);margin-block:18px 24px}
+.checks{display:grid}
+.checks li{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:14px 0;border-top:1px solid rgba(30,53,40,.15);font-size:15px}
+.checks li:last-child{border-bottom:1px solid rgba(30,53,40,.15)}
+.checks svg{width:20px;height:20px;color:var(--accent)}
+
+/* ============ Локація ============ */
+.loc{align-items:center;row-gap:40px}
+.dist{margin-top:32px}
+.dist li{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.dist li:last-child{border-bottom:1px solid var(--line)}
+.dist b{font-size:28px;font-weight:500;letter-spacing:-.03em}
+.dist span{color:var(--muted);font-size:14px;text-align:right}
+.map{position:relative;display:block;border-radius:var(--r);overflow:hidden;background:var(--tint);aspect-ratio:16/10;min-height:340px}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.map-btn{position:absolute;left:20px;bottom:20px;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:10px;background:var(--deep);color:#fff;font-size:13px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:background .3s}
+.map-btn svg{width:16px;height:16px}
+.map:hover .map-btn{background:var(--accent)}
+
+/* ============ Етапи угоди: роадмап зліва направо ============ */
+.road{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);position:relative;padding-top:8px}
+.road::before{content:"";position:absolute;left:24px;right:24px;top:32px;height:2px;background:linear-gradient(90deg,var(--accent),var(--sage));}
+.road::after{content:"";position:absolute;right:16px;top:27px;width:12px;height:12px;border-top:2px solid var(--sage);border-right:2px solid var(--sage);transform:rotate(45deg)}
+.road li{position:relative}
+.r-dot{position:relative;z-index:1;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--deep);color:#fff;font-size:16px;font-weight:600;box-shadow:0 0 0 8px #fff;margin-bottom:24px}
+.road li:last-child .r-dot{background:var(--accent)}
+.road h3{font-size:20px;margin-bottom:8px}
+.road p{font-size:15px;color:var(--muted);max-width:260px}
+.mc{margin-top:48px;display:flex;align-items:center;gap:18px;padding:24px 28px;border-radius:var(--r);background:linear-gradient(110deg,#2F6B4B,var(--accent) 60%,#6FA884);color:#fff;box-shadow:0 18px 40px -18px rgba(47,107,75,.6)}
+.mc .ic{width:48px;height:48px;border-radius:12px;background:#fff;color:var(--accent);display:grid;place-items:center;flex:none}
+.mc .ic svg{width:20px;height:20px}
+.mc p{font-size:15px;line-height:1.6;color:rgba(255,255,255,.9)}
+.mc p b{color:#fff;font-weight:600}
+
+/* ============ Відгуки: стрічка карток ============ */
+.reviews{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * var(--gap)) / 4);gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.review{scroll-snap-align:start;padding:24px;border-radius:var(--r);background:#fff;border:1px solid rgba(30,53,40,.1);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.stars{color:#E2A93B;letter-spacing:2px;font-size:14px;margin-bottom:12px}
+.review blockquote{font-size:15px;line-height:1.6}
+.who{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.35;font-weight:600}
+.who i{width:40px;height:40px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:500;flex:none}
+.who small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+
+/* ============ FAQ ============ */
+.faq-grid{align-items:start;row-gap:32px;padding-block:24px}
+.faq-intro h2{font-size:clamp(32px,3.4vw,48px);font-weight:600;letter-spacing:-.035em}
+.faq-intro p{font-size:15px;color:var(--muted);margin-block:24px 28px;max-width:380px}
+.link{display:inline-flex;align-items:center;gap:8px;border:0;background:none;cursor:pointer;font-size:15px;font-weight:600;color:var(--accent);padding:0}
+.link svg{width:16px;height:16px;transition:transform .3s}
+.link:hover svg{transform:translateX(4px)}
+.faq-list details{border-bottom:1px solid #9AA59E}
+.faq-list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 0;font-size:17px;font-weight:600}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary i{position:relative;flex:none;width:14px;height:14px}
+.faq-list summary i::before,.faq-list summary i::after{content:"";position:absolute;left:0;top:50%;width:14px;height:1.5px;background:var(--ink);transition:transform .3s}
+.faq-list summary i::after{transform:rotate(90deg)}
+.faq-list details[open] summary i::after{transform:rotate(0)}
+.faq-list details p{padding:0 40px 20px 0;color:var(--muted);font-size:15px;margin-top:-6px}
+
+/* ============ CTA: фото + форма ============ */
+.cta-grid{row-gap:32px}
+.cta-grid{align-items:center}
+.cta-photo{border-radius:var(--r);overflow:hidden;height:560px}
+.cta-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.cta-body{display:flex;flex-direction:column;justify-content:center}
+.cta-body h2{margin-bottom:12px}
+.form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:32px}
+.field{width:100%;min-width:0;height:54px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:15px;outline:none;transition:border-color .3s}
+.field::placeholder{color:#9AA29C}
+.field:focus{border-color:var(--accent)}
+.form-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-ok{display:none;margin-top:32px;padding:24px;border-radius:var(--r);background:var(--tint);font-size:16px}
+
+/* ============ Футер ============ */
+.footer{padding-block:56px 40px;border-top:1px solid var(--line)}
+.foot-grid{row-gap:32px}
+.foot-col{font-size:14px;line-height:1.8}
+.foot-col h4{font-size:13px;color:var(--muted);font-weight:500;margin-bottom:10px}
+.foot-col a:hover{color:var(--accent)}
+.foot-brand p{font-size:13px;color:var(--muted);max-width:280px;line-height:1.55;margin-top:12px}
+.copy{margin-top:48px;display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--muted)}
+
+/* ============ Поява блоків ============ */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition-duration:.01ms !important;animation:none !important}
+  .js .reveal,.after{opacity:1;transform:none}
+}
+
+/* ============ Ноутбук / планшет ============ */
+@media (max-width:1100px){
+  .nav{display:none}
+  .burger{display:grid}
+  .nav.open{display:flex;position:absolute;top:var(--head);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;color:var(--ink);padding:8px var(--side) 20px;box-shadow:0 12px 24px rgba(0,0,0,.08)}
+  .nav.open a{padding:16px 0;border-top:1px solid var(--line);opacity:1}
+  .nav.open .nav-cta{display:flex;margin-top:12px;width:100%;letter-spacing:0;text-transform:none;font-size:15px}
+}
+@media (max-width:1024px){
+  :root{--side:32px}
+  section{padding-block:64px}
+  .c-1-3,.c-1-4,.c-1-5,.c-4-8,.c-5-8,.c-6-8,.span-3,.span-5{grid-column:1/-1}
+  .span-2{grid-column:span 4}
+  .infra li{grid-column:span 4}
+  .s-card{grid-column:span 4}
+  .panels{grid-template-columns:1fr 1fr}
+  .panels .panel:last-child{grid-column:1/-1}
+  .reviews{grid-auto-columns:calc((100% - var(--gap)) / 2)}
+  .road{grid-template-columns:1fr 1fr;row-gap:36px}
+  .road::before,.road::after{display:none}
+  .calm-photo{aspect-ratio:4/3}
+  .m-in{grid-template-columns:1fr;grid-template-rows:220px minmax(0,1fr)}
+  .m-img{min-height:0}
+}
+
+/* ============ Мобільний ============ */
+@media (max-width:720px){
+  :root{--side:20px;--gap:16px;--head:68px}
+  section{padding-block:56px}
+  .header-cta .btn{display:none}
+  .hero h1{font-size:38px}
+  .points{grid-template-columns:1fr 1fr;gap:12px 16px}
+  .points li{font-size:14px}
+  .h-bottom{margin-top:48px}
+  .stats b{font-size:34px}
+  .stats span{font-size:12px}
+  .span-2,.infra li,.s-card{grid-column:1/-1}
+  .panels{grid-template-columns:1fr}
+  .panel,.panels .panel:last-child{min-height:540px;padding:24px}
+  .tile{height:300px}
+  .reviews{grid-auto-columns:86%}
+  .mc{flex-direction:column;align-items:flex-start}
+  .road{grid-template-columns:1fr}
+  .cta-photo{height:300px}
+  .faq-list summary{font-size:16px}
+  .copy{flex-direction:column}
+  .m-body{padding:28px 20px}
+  .lead-in{padding:40px 20px 24px}
+  .m-body h3{font-size:36px}
+  .m-specs{grid-template-columns:1fr}
+}
+
+
+/* ============ Мобільний: детальне доопрацювання ============ */
+@media (max-width:720px){
+  html{scroll-padding-top:76px}
+  body{font-size:15px}
+  h2{font-size:30px;line-height:1.12}
+  .head{margin-bottom:28px}
+  .sub{font-size:15px}
+  .btn{height:52px}
+  /* hero */
+  .hero{padding:calc(var(--head) + 24px) 0 28px;min-height:100svh}
+  .hero-bg{object-position:30% 50%}
+  .hero::before{background:linear-gradient(to bottom,rgba(12,18,14,.55) 0%,rgba(12,18,14,.35) 30%,rgba(12,18,14,.7) 60%,var(--night) 100%)}
+  .hero h1{font-size:36px;min-height:2.2em}
+  .points{grid-template-columns:1fr;gap:10px;margin-block:20px 24px}
+  .points li{font-size:15px}
+  .h-btns{flex-direction:column}
+  .h-btns .btn{width:100%;flex:none}
+  .h-bottom{margin-top:36px;row-gap:24px}
+  .h-bottom p{font-size:14px}
+  .stats{gap:8px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18)}
+  .stats b{font-size:30px}
+  /* друга секція */
+  .calm{padding-top:40px;padding-bottom:200px;background:linear-gradient(to bottom,var(--night) 0,var(--night) calc(100% - 220px),#3A463F calc(100% - 140px),#C9CEC9 calc(100% - 50px),var(--bg) 100%)}
+  .calm h2{font-size:32px}
+  .calm .grid{row-gap:28px}
+  .values{margin-top:24px}
+  .vitem{padding:14px;gap:14px;align-items:flex-start}
+  .v-ico{width:42px;height:42px}
+  .v-ico svg{width:20px;height:20px}
+  .vitem h3{font-size:16px}
+  .vitem p{font-size:14px}
+  .calm-photo{aspect-ratio:4/3;max-height:none}
+  #kotedzhi{margin-top:-90px!important}
+  /* котеджі */
+  .chipline{gap:8px;margin-top:18px}
+  .tagpill,.live{height:38px;font-size:12px;padding:0 14px}
+  .panels{gap:16px}
+  .panel,.panels .panel:last-child{min-height:0;gap:0}
+  .panel{--pp:20px}
+  .panel h3{font-size:40px;margin-bottom:12px}
+  .p-foot{flex-wrap:wrap;gap:10px}
+  .more{margin-left:auto}
+  /* безпека */
+  .infra li{grid-column:span 4;font-size:14px;padding:16px 0;gap:10px;align-items:flex-start}
+  .infra li::before{margin-top:6px}
+  .split{margin-top:56px}
+  .bot{padding:16px}
+  .s-cards{margin-top:24px;gap:12px}
+  .s-card{display:grid;grid-template-columns:32px 1fr;column-gap:14px;padding:18px}
+  .s-card .ok{margin:0;grid-row:span 2}
+  .s-card h3{font-size:16px;margin-bottom:4px}
+  .b-row{margin-top:56px;row-gap:24px}
+  .bimg{aspect-ratio:3/2}
+  .checks li{font-size:14px}
+  /* локація */
+  .loc{row-gap:28px}
+  .dist{margin-top:20px}
+  .dist b{font-size:24px}
+  .dist span{font-size:13px}
+  .map{aspect-ratio:auto;height:320px;min-height:0}
+  /* етапи: вертикальний таймлайн */
+  .road{grid-template-columns:1fr;row-gap:0;padding-top:0}
+  .road::before{display:block;left:23px;right:auto;top:24px;bottom:24px;width:2px;height:auto;background:linear-gradient(to bottom,var(--accent),var(--sage))}
+  .road li{display:grid;grid-template-columns:48px 1fr;column-gap:16px;padding-bottom:28px}
+  .road li:last-child{padding-bottom:0}
+  .r-dot{grid-row:span 2;margin:0;box-shadow:0 0 0 6px #fff}
+  .road h3{font-size:18px;margin:10px 0 4px}
+  .road p{font-size:14px;max-width:none}
+  .mc{margin-top:32px;padding:20px}
+  .mc p{font-size:14px}
+  /* відгуки */
+  .reviews{grid-auto-columns:84%;margin-inline:calc(var(--side) * -1);padding-inline:var(--side);scroll-padding-inline:var(--side)}
+  .review{padding:20px}
+  /* FAQ */
+  .faq-grid{padding-block:0}
+  .faq-intro h2{font-size:30px}
+  .faq-intro p{margin-block:14px 18px}
+  .faq-list summary{font-size:15px;padding:18px 0;min-height:56px}
+  .faq-list details p{padding-right:0;font-size:14px}
+  /* CTA */
+  .cta-photo{height:240px}
+  .form{margin-top:20px}
+  .field{font-size:16px;height:52px}
+  .form-row{flex-direction:column;align-items:stretch}
+  .form-row .btn{width:100%}
+  .form-row .live{align-self:center}
+  /* футер */
+  .footer{padding-block:40px 28px}
+  .foot-brand{grid-column:1/-1}
+  .foot-col{grid-column:span 4}
+  .foot-col:last-child{grid-column:1/-1}
+  .copy{margin-top:28px;gap:6px}
+  /* поп-апи */
+  .modal{max-height:calc(100svh - 24px)}
+  .m-in{max-height:calc(100svh - 24px);grid-template-rows:200px minmax(0,1fr)}
+  .m-specs div{padding:10px 0}
+  .m-foot .btn{width:100%}
+}
+@media (max-width:380px){
+  :root{--side:16px}
+  .hero h1{font-size:32px}
+  .stats b{font-size:26px}
+  .stats span{font-size:11px}
+  .calm h2,h2{font-size:28px}
+  .infra li{grid-column:1/-1}
+}
+@media (hover:none){
+  .hover-hint{display:none}
+  .tag{background:rgba(18,27,22,.45);border-color:rgba(255,255,255,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .p-top span:first-child{background:rgba(18,27,22,.45);padding:4px 10px;border-radius:999px}
+}
+
+/* Пристрої без наведення (телефони, планшети): фото котеджу одразу зверху картки */
+@media (hover:none){
+  .panel{justify-content:flex-start;padding-top:0;min-height:0}
+  .photo{position:relative;inset:auto;height:auto;aspect-ratio:4/3;margin:0 calc(var(--pp) * -1) 22px;transform:none;z-index:0}
+  .photo img{transform:none}
+  .photo::after{background:linear-gradient(to bottom,rgba(18,27,22,.35) 0%,rgba(18,27,22,0) 35%)}
+  .p-top{position:absolute;top:16px;left:16px;right:16px;z-index:2;color:#fff}
+  .panel:hover,.panel:focus-within{color:var(--ink)}
+  .panel:hover .p-foot{border-color:rgba(30,53,40,.15)}
+  .panel:hover ul li::before{color:var(--accent)}
+  .panel:hover .more .mi{background:var(--deep);color:#fff}
+}
+</style>
+</head>
+<body id="top">
+<script>document.documentElement.classList.add('js')</script>
+
+<!-- ========== ХЕДЕР ========== -->
+<header class="header" id="header">
+  <div class="wrap header-in">
+    <a class="logo" href="#top" aria-label="Green Valley — на головну">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#B9D3A9"/><path d="M7 17 16 8l9 9M10 15.5V24h12v-8.5" fill="none" stroke="#1E3528" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Green Valley
+    </a>
+    <nav class="nav" id="nav" aria-label="Головне меню">
+      <a href="#kotedzhi">Котеджі</a>
+      <a href="#perevahy">Переваги</a>
+      <a href="#bezpeka">Безпека</a>
+      <a href="#lokatsiia">Локація</a>
+      <a href="#kontakty">Контакти</a>
+      <button class="btn btn-primary nav-cta" type="button" data-open="lead-modal">Отримати каталог</button>
+    </nav>
+    <div class="header-cta">
+      <button class="btn btn-sm" type="button" data-open="lead-modal">Отримати каталог</button>
+      <button class="burger" id="burger" aria-label="Відкрити меню" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ========== HERO ========== -->
+<section class="hero" id="hero">
+  <img width="1672" height="941" class="hero-bg" src="images/hero.jpg" alt="Сучасний котедж із панорамними вікнами серед сосен у вечірньому світлі" fetchpriority="high">
+  <div class="wrap">
+    <div class="grid">
+      <div class="c-1-5">
+        <h1 id="hero-title" aria-label="Ваш тихий дім серед лісу"><span id="type-text" aria-hidden="true">Ваш тихий дім серед лісу</span><span class="caret" aria-hidden="true"></span></h1>
+        <ul class="points after">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>9 готових котеджів</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Площа від 85 м²</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>35 км від Києва</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Заселення за 3 місяці</li>
+        </ul>
+        <div class="h-btns after d2">
+          <a class="btn btn-white" href="#kotedzhi">Обрати котедж <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-line" href="#kontakty">Записатися на перегляд</a>
+        </div>
+      </div>
+    </div>
+    <div class="grid h-bottom">
+      <p class="c-1-3 after d3">Green Valley — закрите селище серед лісу, де продумано все: безпека, комфорт і щоденна турбота про мешканців.</p>
+      <ul class="stats c-5-8">
+        <li><b data-count="9">0</b><span>котеджів у селищі</span></li>
+        <li><b data-count="6" data-suffix=" га">0</b><span>закрита територія</span></li>
+        <li><b data-count="35" data-suffix=" км">0</b><span>до Києва</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ДРУГА СЕКЦІЯ: СПОКІЙ + ЦІННІСТЬ ========== -->
+<section class="calm on-dark" id="perevahy">
+  <div class="wrap">
+    <div class="grid">
+      <div class="c-1-4 reveal">
+        <h2>Там, де закінчується місто, <em>починається спокій</em></h2>
+        <p class="lead">Котеджі оточені соснами, а сусідів лише вісім. Тиша, у якій чути птахів, і простір, де дітям є де гратися</p>
+        <ul class="values">
+        <li class="vitem"><span class="v-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><div><h3>Ваш час</h3><p>35 км до Києва: 40 хвилин без заторів на щоденну дорогу</p></div></li>
+        <li class="vitem"><span class="v-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h13a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2h-2"/><path d="M7 6V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1"/></svg></span><div><h3>Ваші гроші</h3><p>Фіксована ціна в договорі, ділянка в ціні, розстрочка до 12 місяців</p></div></li>
+        <li class="vitem"><span class="v-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h3>Ваш спокій</h3><p>Усі документи оформлені, закритий периметр, охорона 24/7</p></div></li>
+        </ul>
+      </div>
+      <div class="c-6-8 calm-photo reveal"><img width="736" height="1362" src="images/cabins-pines.webp" alt="Два котеджі з панорамними вікнами серед сосен" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== КОТЕДЖІ ========== -->
+<section id="kotedzhi" class="wrap" style="padding-top:0;margin-top:-120px;position:relative">
+  <div class="head center reveal">
+    <h2>Оберіть свій <em>котедж</em></h2>
+    <p class="sub">Три планування для різного ритму життя.<span class="hover-hint"> Наведіть курсор на картку, щоб побачити будинок.</span></p>
+    <div class="chipline"><span class="tagpill">9 котеджів</span><span class="tagpill">6 га</span><span class="live">5 вільних</span></div>
+  </div>
+  <div class="panels">
+    <article class="panel reveal">
+      <div class="photo"><img width="832" height="1280" src="images/cottage-pine.jpg" alt="Котедж Pine" loading="lazy"></div>
+      <div class="p-top"><span>01</span><span class="tag">2 спальні</span></div>
+      <div>
+        <h3>Pine</h3>
+        <p class="specs">85 м² · ділянка 8 соток</p>
+        <ul><li>2 спальні, санвузол</li><li>Підвал із продуманим плануванням</li></ul>
+        <div class="p-foot"><span class="price">від $79 000</span><button class="more" type="button" data-cottage="pine">Дізнатися більше <span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button></div>
+      </div>
+    </article>
+    <article class="panel reveal">
+      <div class="photo"><img width="736" height="1104" src="images/cottage-grove.webp" alt="Котедж Grove" loading="lazy"></div>
+      <div class="p-top"><span>02</span><span class="tag">3 спальні</span></div>
+      <div>
+        <h3>Grove</h3>
+        <p class="specs">120 м² · ділянка 10 соток</p>
+        <ul><li>3 спальні, тераса</li><li>Підвал із продуманим плануванням</li></ul>
+        <div class="p-foot"><span class="price">від $109 000</span><button class="more" type="button" data-cottage="grove">Дізнатися більше <span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button></div>
+      </div>
+    </article>
+    <article class="panel reveal">
+      <div class="photo"><img width="1200" height="1800" src="images/cottage-forest.jpg" alt="Котедж Forest" loading="lazy"></div>
+      <div class="p-top"><span>03</span><span class="tag">4 спальні</span></div>
+      <div>
+        <h3>Forest</h3>
+        <p class="specs">160 м² · ділянка 12 соток</p>
+        <ul><li>4 спальні, камін</li><li>Підвал із продуманим плануванням</li></ul>
+        <div class="p-foot"><span class="price">від $145 000</span><button class="more" type="button" data-cottage="forest">Дізнатися більше <span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ========== ПОП-АП КОТЕДЖУ ========== -->
+<dialog class="modal" id="cottage-modal" aria-labelledby="m-name">
+  <button class="m-close" type="button" id="m-close" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="m-in">
+    <div class="m-img"><img width="832" height="1280" id="m-img" src="images/cottage-pine.jpg" alt=""></div>
+    <div class="m-body">
+      <div class="m-num" id="m-label">Котедж 01</div>
+      <h3 id="m-name">Pine</h3>
+      <p class="m-desc" id="m-desc"></p>
+      <dl class="m-specs" id="m-specs"></dl>
+      <ul class="m-feat" id="m-feat"></ul>
+      <div class="m-foot">
+        <div><span class="price" id="m-price"></span><small>Розстрочка до 12 місяців</small></div>
+        <a class="btn btn-primary" href="#kontakty" id="m-cta">Записатися на перегляд</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ========== ПОП-АП ЗАЯВКИ (кнопка в хедері) ========== -->
+<dialog class="modal lead" id="lead-modal" aria-labelledby="lead-title">
+  <button class="m-close" type="button" data-close aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="lead-in">
+    <h3 id="lead-title">Отримайте каталог і ціни</h3>
+    <p class="lead-sub">Надішлемо планування всіх котеджів, актуальні ціни та умови розстрочки.</p>
+    <form class="form" name="catalog" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="lead-form">
+      <input type="hidden" name="form-name" value="catalog">
+      <p class="hp" aria-hidden="true"><label>Не заповнюйте: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <input class="field" type="text" name="name" placeholder="Ваше ім'я" autocomplete="name" required>
+      <input class="field" type="tel" name="phone" placeholder="Телефон" autocomplete="tel" inputmode="tel" required>
+      <select class="field" name="cottage" aria-label="Котедж, що цікавить">
+        <option value="">Котедж (необов'язково)</option>
+        <option>Pine — 85 м²</option><option>Grove — 120 м²</option><option>Forest — 160 м²</option>
+      </select>
+      <button class="btn btn-primary" type="submit">Отримати каталог</button>
+      <span class="live">Передзвонимо протягом 15 хвилин</span>
+    </form>
+    <div class="form-ok" id="lead-ok" role="status">Дякуємо! Менеджер зателефонує вам протягом 15 хвилин і надішле каталог.</div>
+  </div>
+</dialog>
+
+<!-- ========== ІНФРАСТРУКТУРА + БЕЗПЕКА + ПІДВАЛ ========== -->
+<section id="bezpeka" class="tinted">
+  <div class="wrap">
+    <div class="head center reveal" id="infrastruktura">
+      <h2>Усе для життя <em>вже тут</em></h2>
+      <p class="sub">Комунікації підведені, територія облаштована — залишається тільки заселитися.</p>
+    </div>
+    <ul class="grid infra reveal">
+      <li>Власна свердловина</li><li>Газ</li><li>Світло</li><li>Асфальтована дорога</li>
+      <li>Дитячий майданчик</li><li>Зона барбекю</li><li>Відеонагляд</li><li>Закритий периметр</li>
+    </ul>
+
+    <div class="grid split">
+      <div class="c-1-4 reveal">
+        <h2>Ми подбали, щоб ви почувалися <em>захищеними</em></h2>
+        <p class="lead">Telegram-бот селища миттєво повідомляє про тривогу й відбій та підказує шлях до найближчого укриття.</p>
+      </div>
+      <div class="c-6-8 reveal">
+        <div class="bot" aria-label="Приклад повідомлень Telegram-бота селища">
+          <div class="bot-head"><span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m21 4-9 16-2.5-6.5L3 11z"/></svg></span><span>Бот Green Valley<small>Telegram · оповіщення селища</small></span></div>
+          <div class="msg alert">Повітряна тривога. Прямуйте до укриття: до нього не більше 3 хвилин пішки.<time>21:14</time></div>
+          <div class="msg">Відбій повітряної тривоги. Дякуємо, що були уважні.<time>21:52</time></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid s-cards">
+      <article class="s-card reveal"><span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><h3>Укриття</h3><p>Сертифіковане укриття на 60 місць із запасом води та аптечкою. До нього не більше 3 хв пішки від будь-якого будинку.</p></article>
+      <article class="s-card reveal"><span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><h3>Оповіщення</h3><p>Сирена на території та Telegram-бот селища, який миттєво повідомляє про тривогу та відбій.</p></article>
+      <article class="s-card reveal"><span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><h3>Автономність</h3><p>Генератор, резервне живлення та Starlink: світло і зв'язок є під час відключень.</p></article>
+      <article class="s-card reveal"><span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><h3>Охорона</h3><p>Охорона на території допомагає з організацією під час тривоги.</p></article>
+    </div>
+
+    <div class="grid b-row">
+      <div class="c-1-4 bimg reveal"><img width="730" height="509" src="images/shelter.jpg" alt="Підземне приміщення-укриття з вітальнею, кухнею та пральнею" loading="lazy"></div>
+      <div class="c-5-8 b-text reveal">
+        <h2>Підвал, де <em>продумано все</em></h2>
+        <p>Просторий підвал із вентиляцією, опаленням і освітленням є в кожному котеджі. У спокійні дні це кімната для відпочинку, майстерня чи винна комора. А в тривожні часи — надійне місце, де вся родина почувається безпечно й затишно.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Висота стелі 2,5 м, сухо й тепло</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Окремий вихід і резервне освітлення</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Кінозал, спортзал чи пральня — оформлюйте приміщення за своїм бажанням</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ЛОКАЦІЯ ========== -->
+<section id="lokatsiia" class="wrap">
+  <div class="grid loc">
+    <div class="c-1-3 reveal">
+      <h2>Близько до міста, <em>далеко від метушні</em></h2>
+      <ul class="dist">
+        <li><b>35 км</b><span>до Києва</span></li>
+        <li><b>5 хв</b><span>до траси</span></li>
+        <li><b>10 хв</b><span>до супермаркету та аптеки</span></li>
+      </ul>
+    </div>
+    <a class="map c-4-8 reveal" href="https://www.google.com/maps/search/?api=1&amp;query=50.5535,30.1550" target="_blank" rel="noopener" aria-label="Відкрити розташування Green Valley у Google Maps">
+      <iframe src="https://maps.google.com/maps?q=50.5535,30.1550&amp;z=11&amp;hl=uk&amp;output=embed" loading="lazy" tabindex="-1" title="Карта розташування Green Valley"></iframe>
+      <span class="map-btn">Відкрити в Google Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </a>
+  </div>
+</section>
+
+<!-- ========== ЕТАПИ УГОДИ ========== -->
+<section id="etapy" class="wrap" style="padding-top:0">
+  <div class="head center reveal">
+    <h2>Етапи <em>угоди</em></h2>
+    <p class="sub">Від заявки до ключів — чотири прозорі кроки.</p>
+  </div>
+  <ol class="road reveal">
+    <li><span class="r-dot">1</span><h3>Заявка і консультація</h3><p>Залиште заявку: менеджер розповість про планування та умови.</p></li>
+    <li><span class="r-dot">2</span><h3>Перегляд на місці</h3><p>Приїдьте в селище, подивіться котеджі й територію.</p></li>
+    <li><span class="r-dot">3</span><h3>Договір і оплата</h3><p>Фіксуємо ціну в договорі. Розстрочка до 12 місяців.</p></li>
+    <li><span class="r-dot">4</span><h3>Ключі</h3><p>Отримуєте ключі та заселяєтеся у свій дім.</p></li>
+  </ol>
+  <div class="mc reveal" id="pidtrymka">
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a3 3 0 0 1-3 2h-2"/></svg></span>
+    <p><b>Після укладання угоди ми нікуди не зникаємо.</b> За селищем закріплена керуюча компанія: вона на зв'язку 24/7 і допоможе з будь-яким питанням — від побутових дрібниць до гарантійного обслуговування будинку.</p>
+  </div>
+</section>
+
+<!-- ========== ВІДГУКИ ========== -->
+<section id="vidhuky" class="tinted">
+  <div class="wrap">
+    <div class="head center reveal">
+      <h2>Кажуть <em>покупці</em></h2>
+      <p class="sub">Наша репутація — у словах людей, які вже обрали Green Valley.</p>
+    </div>
+    <div class="reviews reveal">
+      <article class="review"><div><div class="stars" aria-label="5 з 5">★★★★★</div><blockquote>Приїжджали на перегляд двічі: вдень і ввечері, щоб почути, наскільки тут тихо. Тихо. Взяли Grove, тепер чекаємо ключі.</blockquote></div><div class="who"><i>ОК</i><span>Олена Ковальчук<small>Grove · листопад 2026</small></span></div></article>
+      <article class="review"><div><div class="stars" aria-label="5 з 5">★★★★★</div><blockquote>Найважливіше для мене — ціну зафіксували в договорі й не переписували через місяць. Розстрочку оформили за два тижні.</blockquote></div><div class="who"><i>АМ</i><span>Андрій Мельник<small>Pine · жовтень 2026</small></span></div></article>
+      <article class="review"><div><div class="stars" aria-label="5 з 5">★★★★★</div><blockquote>Про укриття спитали ще на першому дзвінку. Нам показали його наживо — з генератором і запасом води, а не на картинках.</blockquote></div><div class="who"><i>ІС</i><span>Ірина та Сергій<small>Forest · вересень 2026</small></span></div></article>
+      <article class="review"><div><div class="stars" aria-label="5 з 5">★★★★★</div><blockquote>Від Борщагівки їду 45 хвилин у будній день. Трохи довше, ніж обіцяли, але без заторів — це правда.</blockquote></div><div class="who"><i>МТ</i><span>Максим Ткаченко<small>Pine · листопад 2026</small></span></div></article>
+      <article class="review"><div><div class="stars" aria-label="5 з 5">★★★★★</div><blockquote>Менеджер відповідає навіть у неділю. Попросили документи на землю — надіслали того ж дня, юрист перевірив без зауважень.</blockquote></div><div class="who"><i>НВ</i><span>Наталія Василенко<small>Grove · жовтень 2026</small></span></div></article>
+      <article class="review"><div><div class="stars" aria-label="5 з 5">★★★★★</div><blockquote>Хотіли трохи більшу ділянку під Forest — запропонували сусідню без доплати за переоформлення. Дрібниця, а приємно.</blockquote></div><div class="who"><i>ПГ</i><span>Павло Гнатюк<small>Forest · серпень 2026</small></span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="wrap">
+  <div class="grid faq-grid">
+    <div class="c-1-3 faq-intro reveal">
+      <h2>Залишилися питання? <br>Ми поруч.</h2>
+      <p>Відповіли на те, про що питають найчастіше. Не знайшли свого — менеджер відповість за кілька хвилин.</p>
+      <button class="link" type="button" data-open="lead-modal">Поставити питання <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="c-5-8 faq-list reveal">
+      <details open><summary>Чи є розстрочка?<i></i></summary><p>Так, розстрочка до 12 місяців. Умови уточнить менеджер на консультації.</p></details>
+      <details><summary>Які документи на землю?<i></i></summary><p>Ділянка оформлена у власність. Усі документи надаємо для перевірки до підписання договору.</p></details>
+      <details><summary>Що робити під час тривоги?<i></i></summary><p>Бот селища повідомить вас про тривогу, а далі пройдіть до найближчого укриття або спустіться в підвал свого котеджу. До укриття не більше 3 хвилин пішки.</p></details>
+      <details><summary>Чи є світло й зв'язок під час відключень?<i></i></summary><p>Так: генератор, резервне живлення та Starlink на території.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA ========== -->
+<section class="wrap" id="kontakty" style="padding-top:0">
+  <div class="grid cta-grid">
+    <div class="c-1-4 cta-photo reveal"><img width="1200" height="1800" src="images/cottage-forest.jpg" alt="Котедж Forest серед лісу" loading="lazy"></div>
+    <div class="c-5-8 cta-body reveal">
+      <h2>Приїздіть на екскурсію — покажемо селище за <em>30 хвилин</em></h2>
+      <p class="lead">Залиште контакти, і менеджер підбере зручний час для перегляду.</p>
+      <form class="form" name="viewing" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="viewing-form">
+        <input type="hidden" name="form-name" value="viewing">
+        <p class="hp" aria-hidden="true"><label>Не заповнюйте: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <input type="hidden" name="cottage" id="cottage-field" value="">
+        <input class="field" type="text" name="name" placeholder="Ваше ім'я" autocomplete="name" required>
+        <input class="field" type="tel" name="phone" placeholder="Телефон" autocomplete="tel" inputmode="tel" required>
+        <div class="form-row">
+          <button class="btn btn-primary" type="submit">Записатися на перегляд</button>
+          <span class="live">Передзвонимо протягом 15 хвилин</span>
+        </div>
+      </form>
+      <div class="form-ok" id="form-ok" role="status">Дякуємо! Менеджер зателефонує вам протягом 15 хвилин.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ========== ФУТЕР ========== -->
+<footer class="footer wrap">
+  <div class="grid foot-grid">
+    <div class="foot-brand span-2">
+      <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1E3528"/><path d="M7 17 16 8l9 9M10 15.5V24h12v-8.5" fill="none" stroke="#B9D3A9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Green Valley</a>
+      <p>Котеджне селище за 35 км від Києва. Життя серед лісу з турботою про кожного мешканця.</p>
+    </div>
+    <div class="foot-col span-2"><h4>Контакти</h4><a href="tel:+380000000000">+38 (000) 000-00-00</a><br><a href="mailto:hello@greenvalley.ua">hello@greenvalley.ua</a></div>
+    <div class="foot-col span-2"><h4>Адреса</h4>Київська область,<br>35 км від Києва</div>
+    <div class="foot-col span-2"><h4>Ми в соцмережах</h4><a href="#">Telegram</a><br><a href="#">Instagram</a></div>
+  </div>
+  <div class="copy"><span>© 2026 Green Valley. Усі права захищено.</span><a href="#">Політика конфіденційності</a></div>
+</footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id){return document.getElementById(id)}
+
+  // хедер: прозорий над hero, білий після нього
+  var header=$('header'),hero=$('hero'),nav=$('nav'),burger=$('burger');
+  function onScroll(){header.classList.toggle('solid',window.scrollY>hero.offsetHeight-90||nav.classList.contains('open'))}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  burger.addEventListener('click',function(){var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o);onScroll()});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');burger.setAttribute('aria-expanded','false');onScroll()}});
+
+  // HERO: заголовок друкується, цифри рахуються від 0, решта спливає після заголовка
+  var t=$('type-text'),full=t.textContent;
+  function countUp(){
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var end=+el.dataset.count,suf=el.dataset.suffix||'',dur=1600,start=Date.now();
+      if(reduce){el.textContent=end+suf;return}
+      (function step(){var k=Math.min(1,(Date.now()-start)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e)+suf;if(k<1)setTimeout(step,30)})();
+    });
+  }
+  if(reduce){hero.classList.add('typed');countUp()}
+  else{
+    t.textContent='';var i=0;
+    setTimeout(function tick(){
+      t.textContent=full.slice(0,++i);
+      if(i<full.length)setTimeout(tick,full[i-1]===' '?110:65);
+      else setTimeout(function(){hero.classList.add('typed')},250);
+    },500);
+    setTimeout(countUp,500);
+  }
+
+  // поява блоків під час прокручування
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el,i){el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
+
+  // поп-ап котеджу
+  var C={
+    pine:{n:'01',name:'Pine',img:'images/cottage-pine.jpg',price:'від $79 000',
+      desc:'Компактний котедж для пари або невеликої родини. Світла кухня-вітальня з панорамним вікном на ліс, дві окремі спальні й підвал, який легко перетворити на кабінет чи комору.',
+      specs:[['Площа','85 м²'],['Ділянка','8 соток'],['Поверхи','1 + мансарда'],['Спальні','2'],['Санвузли','1'],['Підвал','40 м²']],
+      feat:['Кухня-вітальня 32 м² з виходом на терасу','Утеплення 200 мм, енергоощадні вікна','Готові підключення: газ, світло, вода']},
+    grove:{n:'02',name:'Grove',img:'images/cottage-grove.webp',price:'від $109 000',
+      desc:'Одноповерховий котедж для родини з дітьми. Три спальні, два санвузли, кухня з островом і велика тераса з місцем для обідів просто неба. Підвал продуманий під ігрову, спортзал або пральню.',
+      specs:[['Площа','120 м²'],['Ділянка','10 соток'],['Поверхи','1'],['Спальні','3'],['Санвузли','2'],['Тераса','25 м²']],
+      feat:['Кухня з островом і виходом на терасу','Майстер-спальня з власним санвузлом','Навіс для авто біля входу']},
+    forest:{n:'03',name:'Forest',img:'images/cottage-forest.jpg',price:'від $145 000',
+      desc:'Просторий дім для великої родини або тих, хто працює з дому. Вітальня з каміном, кухня-їдальня, чотири спальні та кабінет. Найбільша ділянка в селищі й окремий гараж.',
+      specs:[['Площа','160 м²'],['Ділянка','12 соток'],['Поверхи','2'],['Спальні','4'],['Санвузли','2'],['Підвал','60 м²']],
+      feat:['Камін у вітальні','Засклена веранда вздовж будинку','Окремий гараж на 2 авто']}
+  };
+  var modal=$('cottage-modal');
+  function openCottage(key){
+    var c=C[key];if(!c)return;
+    $('m-label').textContent='Котедж '+c.n;$('m-name').textContent=c.name;
+    $('m-img').src=c.img;$('m-img').alt='Котедж '+c.name;
+    $('m-desc').textContent=c.desc;$('m-price').textContent=c.price;
+    $('m-specs').innerHTML=c.specs.map(function(s){return '<div><dt>'+s[0]+'</dt><dd>'+s[1]+'</dd></div>'}).join('');
+    $('m-feat').innerHTML=c.feat.map(function(f){return '<li>'+f+'</li>'}).join('');
+    $('m-cta').dataset.cottage=c.name;
+    if(modal.showModal){modal.showModal()}else{modal.setAttribute('open','')}
+  }
+  function closeModal(){if(modal.close){modal.close()}else{modal.removeAttribute('open')}}
+  document.querySelectorAll('.more').forEach(function(b){b.addEventListener('click',function(){openCottage(b.dataset.cottage)})});
+  $('m-close').addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});
+  $('m-cta').addEventListener('click',function(){$('cottage-field').value=this.dataset.cottage||'';closeModal()});
+
+  // поп-ап заявки
+  var lead=$('lead-modal');
+  document.querySelectorAll('[data-open="lead-modal"]').forEach(function(b){b.addEventListener('click',function(){nav.classList.remove('open');if(lead.showModal){lead.showModal()}else{lead.setAttribute('open','')}})});
+  lead.querySelector('[data-close]').addEventListener('click',function(){lead.close?lead.close():lead.removeAttribute('open')});
+  lead.addEventListener('click',function(e){if(e.target===lead)lead.close()});
+  var lf=$('lead-form');
+  lf.addEventListener('submit',function(e){
+    e.preventDefault();
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(lf)).toString()})
+      .then(function(r){if(!r.ok)throw 0;lf.style.display='none';$('lead-ok').style.display='block'})
+      .catch(function(){alert('Не вдалося надіслати заявку. Зателефонуйте нам: +38 (000) 000-00-00')});
+  });
+
+  // форма (Netlify Forms)
+  var form=$('viewing-form'),ok=$('form-ok');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
+      .then(function(r){if(!r.ok)throw 0;form.style.display='none';ok.style.display='block'})
+      .catch(function(){alert('Не вдалося надіслати заявку. Зателефонуйте нам: +38 (000) 000-00-00')});
+  });
+})();
+</script>
+</body>
+</html>
